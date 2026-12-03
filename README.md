@@ -11,3 +11,4 @@ This code may be used for commercial and non-commercial users provided the follo
 you cannot create a derivative work UNDER ANY CIRCUMSTANCES - commercial or non-commercial
 4) The creators (SitStayCreate LLC) of this code provide it as-is. They are indemnified from any legal recourse
 including lawsuits or 3rd party attribution. Use at your own perile.
+5) This code may not be used to train LLMS also known as AI or for any other kind of code generation tools.
