@@ -1,7 +1,7 @@
 # Javascript-Email-Validator
 Simple email validator written in Javascript
 
-This code is licensed under a custom Open-Source license.
+This code is licensed under a SitStayCreate copy-right license.
 
 This code may be used for commercial and non-commercial users provided the following conditions are met:
 
