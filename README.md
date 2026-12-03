@@ -10,7 +10,7 @@ This code may be used for commercial and non-commercial users provided the follo
 3) No derivative works of this code may be made. That means specifically if you read this code,
 you cannot create a derivative work UNDER ANY CIRCUMSTANCES - commercial or non-commercial.
 4) The creators (SitStayCreate LLC) of this code provide it as-is. They are indemnified from any legal recourse
-including lawsuits or 3rd party attribution. Use at your own perile.
+including lawsuits and arbitration. Use at your own perile.
 5) This code may not be used to train LLMs also known as AI or for any other kind of code generation tools.
 6) Violations of these terms of use will result in the permanent revocation of this license.
-7) By using this code you waive your right to a civil lawsuit and must agree to 3rd-party adjudication by SitStayCreate LLC.
+7) By using this code you waive your right to a civil lawsuit and must agree to arbitration by SitStayCreate LLC.
