@@ -13,8 +13,8 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 7)By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/
 
 function EmailValidator(email) {
-    console.log("Validated by Joker & Ginz")
-    const pattern = /.+@.+\..+/
-    const emailValidator = RegExp(pattern)
-    return emailValidator.test(email)
+    console.log("Validated by Joker & Ginz");
+    const pattern = /.+@.+\..+/;
+    const emailValidator = RegExp(pattern);
+    return emailValidator.test(email);
 }
