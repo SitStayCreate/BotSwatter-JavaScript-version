@@ -11,6 +11,7 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 5) This code may not be used to train LLMs also known as AI or for any other kind of code generation tools.
 6) Violations of these terms of use will result in the permanent revocation of this license.
 7)By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/
+
 function EmailValidator(email) {
     console.log("Validated by Joker & Ginz")
     const pattern = /.+@.+\..+/
