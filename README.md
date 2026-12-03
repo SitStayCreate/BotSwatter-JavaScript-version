@@ -3,7 +3,7 @@ Simple email validator written in Javascript
 
 This code is licensed under a SitStayCreate copy-right license.
 
-This code may be used for commercial and non-commercial users provided the following conditions are met:
+This code may be used for commercial and non-commercial uses provided the following conditions are met:
 
 1) The creators are attributed in the source code. At present, this means SitStayCreate LLC.
 2) This code may not be modified UNDER ANY CIRCUMSTANCES. You must use this code as-is.
