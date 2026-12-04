@@ -19,6 +19,9 @@ function BotSwatter(email){
     const testUserPattern = /test@.+\..+/;
     const sleezeChicPattern = /.+@sleezechic\..+/;
 
+    // Format email
+    email = email.toLowerCase();
+
     // Swat bots
     var botSwatter = RegExp(mailDomainPattern);
     if(botSwatter.test(email))
