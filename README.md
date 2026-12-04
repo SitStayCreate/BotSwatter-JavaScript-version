@@ -2,6 +2,7 @@
 Simple email validator and botswatter written in Javascript. 
 
 The email validator is for internal use i.e. an intranet site.
+
 The botswatter is for swatting bots at the client level for web applications.
 
 This code is licensed under a SitStayCreate copy-right license.
