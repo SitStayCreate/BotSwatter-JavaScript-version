@@ -24,7 +24,6 @@ export function BotSwatter(email){
 
     // If email is valid format, swat bots, otherwise return false
     if(emailValidator.test(email)){
-        // TODO: create patterns programmatically
         var blackList = new BlackList();
         var userNames = blackList.getuserNames();
         var domainNames = blackList.getDomainNames();
@@ -32,7 +31,6 @@ export function BotSwatter(email){
         // Swat bots using blacklisted usernames
         for(var counter=0; counter<userNames.length; counter++){
             // Swat bots
-            // TODO: test
             var userName = userNames[counter];
             const userNamePattern = `${userName}@.+\..+`;
             var userNameRegex = RegExp(userNamePattern);
@@ -42,7 +40,6 @@ export function BotSwatter(email){
         }
         // Swat bots using blacklisted domains
         for(var counter=0; counter<domainNames.length; counter++){
-            // TODO: test
             var domainName = domainNames[counter]
             const domainNamePattern = `.+@${domainName}\..+`;
             var domainNameRegEx = RegExp(domainNamePattern);
