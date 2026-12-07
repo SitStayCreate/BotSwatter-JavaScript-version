@@ -28,3 +28,6 @@ console.log(BotSwatter("Joker@sleezechic.com"));
 
 // True
 console.log(BotSwatter("Ginz@gmail.co.uk"));
+
+// False
+console.log(BotSwatter("Ginz@gmail.asdgkjh"));

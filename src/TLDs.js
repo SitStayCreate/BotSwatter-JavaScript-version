@@ -45,7 +45,7 @@ TLDs.prototype.getcTLDs = function() {
         "cc","cd","center","ceo","cern","cf","cfa","cfd","cg","ch","chanel","channel","charity",
         "chase","chat","cheap","chintai","christmas","chrome","church","ci","cipriani","circle",
         "cisco","citadel","citi","citic","city","ck","cl","claims","cleaning","click","clinic",
-        "clinique","clothing","cloud","club","clubmed","cm","cn","co","coach","codes","coffee",
+        "clinique","clothing","cloud","club","clubmed","cm","cn","co", "co.uk", "coach","codes","coffee",
         "college","cologne","com","commbank","community","company","compare","computer","comsec",
         "condos","construction","consulting","contact","contractors","cooking","cool","coop",
         "corsica","country","coupon","coupons","courses","cpa","cr","credit","creditcard",

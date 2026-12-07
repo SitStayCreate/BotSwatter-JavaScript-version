@@ -25,39 +25,41 @@ export function BotSwatter(email){
     email = email.toLowerCase();
 
     var split_email = email.split("@");
-    var testUserName = split_email[0];
+    var userName = split_email[0];
     var split_domain = split_email[1].split(".");
-    var testDomainName = split_domain[0];
-    var testTLD = "";
+    var domainName = split_domain[0];
+    var TLD = "";
     for (var i = 1; i < split_domain.length; i++) {
-        testTLD += split_domain[i];
+        TLD += split_domain[i];
         if (i < split_domain.length - 1) {
-            testTLD += ".";
+            TLD += ".";
         }
     }
+
+    console.log(TLD);
 
     // If email is valid format, swat bots, otherwise return false
     if(emailValidator.test(email)){
         var blackList = new BlackList();
-        var userNames = blackList.getuserNames();
-        var domainNames = blackList.getDomainNames();
+        var blackListedUserNames = blackList.getuserNames();
+        var blackListedDomainNames = blackList.getDomainNames();
 
         // Swat bots using blacklisted usernames
-        for(var counter=0; counter<userNames.length; counter++){
+        for(var counter=0; counter<blackListedUserNames.length; counter++){
             // Swat bots
-            var userName = userNames[counter];
-            const userNamePattern = `${userName}@.+\..+`;
-            var userNameRegex = RegExp(userNamePattern);
-            if(userNameRegex.test(email)) {
+            var blackListedUserName = blackListedUserNames[counter];
+            const blackListedUserNamePattern = `${blackListedUserName}@.+\..+`;
+            var blackListedUserNameRegex = RegExp(blackListedUserNamePattern);
+            if(blackListedUserNameRegex.test(email)) {
                 return false;
             }
         }
         // Swat bots using blacklisted domains
-        for(var counter=0; counter<domainNames.length; counter++){
-            var domainName = domainNames[counter]
-            const domainNamePattern = `.+@${domainName}\..+`;
-            var domainNameRegEx = RegExp(domainNamePattern);
-            if(domainNameRegEx.test(email)) {
+        for(var counter=0; counter<blackListedDomainNames.length; counter++){
+            var blackListedDomainName = blackListedDomainNames[counter]
+            const blackListedDomainNamePattern = `.+@${blackListedDomainName}\..+`;
+            var blackListedDomainNameRegEx = RegExp(blackListedDomainNamePattern);
+            if(blackListedDomainNameRegEx.test(email)) {
                 return false;
             }
         }
@@ -66,17 +68,15 @@ export function BotSwatter(email){
     }
 
     var whiteList = new WhiteList();
-    var tldList = whiteList.getTLDs(testTLD.charAt(0));
+    var tldList = whiteList.getTLDs(TLD.charAt(0));
 
     // Swat bots using whitelisted TLDs
     for(var counter=0; counter<tldList.length; counter++){
-        var tld = tldList[counter];
-        const tldPattern = `.+@.+\.${tld}`;
-        var tldRegEx = RegExp(tldPattern);
-        if(tldRegEx.test(email)) {
+        var whiteListedTLD = tldList[counter];
+        if(TLD === whiteListedTLD) {
             return true;
         }
     }
 
-    return true;
+    return false;
 }
