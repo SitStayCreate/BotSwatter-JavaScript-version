@@ -1,4 +1,5 @@
 import {BlackList} from "./BlackList.js";
+import {WhiteList} from "./WhiteList.js";
 /* Created by SitStayCreate LLC - December 3, 2026
 ###Licensing provided by terms below###
 This code may be used for commercial and non-commercial users provided the following conditions are met:
@@ -49,6 +50,19 @@ export function BotSwatter(email){
         }
     } else {
         return false;
+    }
+
+    var whiteList = new WhiteList();
+    var tldList = whiteList.getTLDs(email.charAt(0));
+
+    // Swat bots using whitelisted TLDs
+    for(var counter=0; counter<tldList.length; counter++){
+        var tld = tldList[counter]
+        const tldPattern = `.+@.+\.${tld}`;
+        var tldRegEx = RegExp(tldPattern);
+        if(tldRegEx.test(email)) {
+            return false;
+        }
     }
 
     return true;
