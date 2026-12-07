@@ -36,8 +36,6 @@ export function BotSwatter(email){
         }
     }
 
-    console.log(TLD);
-
     // If email is valid format, swat bots, otherwise return false
     if(emailValidator.test(email)){
         var blackList = new BlackList();
