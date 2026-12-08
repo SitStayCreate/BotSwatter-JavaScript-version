@@ -14,20 +14,62 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 
 import {BotSwatter} from "./BotSwatter.js";
 
-// True
-console.log(BotSwatter("Joker@gmail.com"));
+function blackListTest(result){
+    if(result){
+        console.log("failed");
+    } else {
+        console.log("passed");
+    }
+}
 
-// False
-console.log(BotSwatter("test@gmail.com"));
-console.log(BotSwatter("user@gmail.com"));
+function whiteListTest(result){
+    if(result){
+        console.log("passed")
+    } else {
+        console.log("failed")
+    }
+}
 
-// False
-console.log(BotSwatter("Joker@mail.com"));
-console.log(BotSwatter("Ginz@test.com"));
-console.log(BotSwatter("Joker@sleezechic.com"));
+function emailFormatTest(result){
+    if(result){
+        console.log("failed")
+    } else {
+        console.log("passed")
+    }
+}
 
-// True
-console.log(BotSwatter("Ginz@gmail.co.uk"));
+// Test email formatting
+console.log("Test email formatting");
+// pass
+emailFormatTest(BotSwatter("Joker"));
+emailFormatTest(BotSwatter("Joker@gmail"));
+emailFormatTest(BotSwatter("gmail.com"));
 
-// False
-console.log(BotSwatter("Ginz@gmail.asdgkjh"));
+// Test blacklisted users
+console.log("Test blacklisted domains");
+// pass
+blackListTest(BotSwatter("test@gmail.com"));
+blackListTest(BotSwatter("user@gmail.com"));
+
+// Test blacklisted domains
+console.log("Test blacklisted domains")
+// pass
+blackListTest(BotSwatter("Joker@mail.com"));
+blackListTest(BotSwatter("Ginz@test.com"));
+blackListTest(BotSwatter("Joker@sleezechic.com"));
+
+// Test blacklisted TLDs
+console.log("Test blacklisted TLDs")
+// pass
+blackListTest(BotSwatter("Ginz@gmail.ru"));
+blackListTest(BotSwatter("Ginz@gmail.ai"));
+blackListTest(BotSwatter("Ginz@gmail.bot"));
+blackListTest(BotSwatter("Ginz@gmail.io"));
+
+// Test whitelisted TLDs
+console.log("Test whitelisted TLDs")
+// Pass
+whiteListTest(BotSwatter("Joker@gmail.com"));
+whiteListTest(BotSwatter("Ginz@gmail.co.uk"));
+// fail
+whiteListTest(BotSwatter("Ginz@gmail.asdgkjh"));

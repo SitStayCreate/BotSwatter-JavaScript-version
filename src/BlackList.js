@@ -13,11 +13,14 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/
 export function BlackList(){
 
-    // Add new usernames to this list
+    // Add usernames to this list
     this.userNames = ["test", "user"];
 
-    // Add new domain names to this list
+    // Add domain names to this list
     this.domainNames = ["mail", "test", "sleezechic"];
+
+    // Add TLD names to this list
+    this.TLDs = ["ai", "bot", "io", "ru"];
 
 }
 
@@ -27,4 +30,8 @@ BlackList.prototype.getuserNames = function() {
 
 BlackList.prototype.getDomainNames = function() {
     return this.domainNames;
+};
+
+BlackList.prototype.getTLDs = function() {
+    return this.TLDs;
 };

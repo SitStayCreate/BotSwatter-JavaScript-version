@@ -14,16 +14,80 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 6) Violations of these terms of use will result in the permanent revocation of this license.
 7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/
 
-export function BotSwatter(email){
-    console.log("Validated by Joker & Ginz");
-    const emailPattern = /.+@.+\..+/;
+function checkWhiteList(emailDict){
 
-    // validate email
+    var TLD = emailDict["TLD"];
+    // Instantiate a WhiteList prototype
+    var whiteList = new WhiteList();
+    // Retrieve a tldList
+    var tldList = whiteList.getTLDs(TLD.charAt(0));
+
+    // Swat bots using whitelisted TLDs
+    for(var counter=0; counter<tldList.length; counter++){
+        // Retrieve a whitelisted TLD
+        var whiteListedTLD = tldList[counter];
+        // Compare TLD against the whitelisted TLD
+        if(TLD === whiteListedTLD) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function checkBlackList(emailDict){
+    // Create a BlackList prototype
+    var blackList = new BlackList();
+
+    // Get userNames, domainNames, and TLDs
+    var userNames = blackList.getuserNames();
+    var domainNames = blackList.getDomainNames();
+    var TLDs = blackList.getTLDs();
+
+    // Swat bots using blacklisted usernames
+    for(var counter=0; counter<userNames.length; counter++){
+        // Retrieve a userName
+        var userName = userNames[counter];
+        // Test the userName
+        if(userName === emailDict["userName"]) {
+            return true;
+        }
+    }
+    // Swat bots using blacklisted domains
+    for(var counter=0; counter<domainNames.length; counter++){
+        // Retrieve a domainName
+        var domainName = domainNames[counter]
+        // Test the domainName
+        if(domainName === emailDict["domainName"]) {
+            return true;
+        }
+    }
+    
+    // Swat bots using blacklisted TLDs
+    for(var counter=0; counter<TLDs.length; counter++){
+        // Retrieve a TLD
+        var TLD = TLDs[counter]
+        // Test the email
+        if(TLD === emailDict["TLD"]) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function validateEmail(email){
+
+    // Valid emails follow this regex pattern
+    const emailPattern = /.+@.+\..+/;
+    // Create a RegExp
     const emailValidator = RegExp(emailPattern);
 
-    // Format email
-    email = email.toLowerCase();
+    // Test email against the RegExp
+    return emailValidator.test(email);
+}
 
+function splitEmail(email){
     var split_email = email.split("@");
     var userName = split_email[0];
     var split_domain = split_email[1].split(".");
@@ -36,45 +100,33 @@ export function BotSwatter(email){
         }
     }
 
-    // If email is valid format, swat bots, otherwise return false
-    if(emailValidator.test(email)){
-        var blackList = new BlackList();
-        var blackListedUserNames = blackList.getuserNames();
-        var blackListedDomainNames = blackList.getDomainNames();
+    return {"userName": userName, 
+        "domainName": domainName, 
+        "TLD": TLD};
+}
 
-        // Swat bots using blacklisted usernames
-        for(var counter=0; counter<blackListedUserNames.length; counter++){
-            // Swat bots
-            var blackListedUserName = blackListedUserNames[counter];
-            const blackListedUserNamePattern = `${blackListedUserName}@.+\..+`;
-            var blackListedUserNameRegex = RegExp(blackListedUserNamePattern);
-            if(blackListedUserNameRegex.test(email)) {
+export function BotSwatter(email){
+    console.log("Validated by Joker & Ginz");
+
+    // Format email
+    email = email.toLowerCase();
+
+    // If email is valid format, swat bots, otherwise return false
+    if(validateEmail(email)){
+        // Retrieve dictionary of username, domainname, and TLD
+        var emailDict = splitEmail(email);
+        // Check the TLD against the whitelist, if not found return false
+        if(checkWhiteList(emailDict)){
+            // Test against the BlackList and if found, return false
+            if(checkBlackList(emailDict)){
                 return false;
             }
-        }
-        // Swat bots using blacklisted domains
-        for(var counter=0; counter<blackListedDomainNames.length; counter++){
-            var blackListedDomainName = blackListedDomainNames[counter]
-            const blackListedDomainNamePattern = `.+@${blackListedDomainName}\..+`;
-            var blackListedDomainNameRegEx = RegExp(blackListedDomainNamePattern);
-            if(blackListedDomainNameRegEx.test(email)) {
-                return false;
-            }
+        } else {
+            return false;
         }
     } else {
         return false;
     }
 
-    var whiteList = new WhiteList();
-    var tldList = whiteList.getTLDs(TLD.charAt(0));
-
-    // Swat bots using whitelisted TLDs
-    for(var counter=0; counter<tldList.length; counter++){
-        var whiteListedTLD = tldList[counter];
-        if(TLD === whiteListedTLD) {
-            return true;
-        }
-    }
-
-    return false;
+    return true;
 }
