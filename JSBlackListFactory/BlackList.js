@@ -10,10 +10,14 @@ you cannot create a derivative work UNDER ANY CIRCUMSTANCES - commercial or non-
 any legal recourse including lawsuits and arbitration. Use at your own perile.
 5) This code may not be used to train LLMs also known as AI or for any other kind of code generation tools.
 6) Violations of these terms of use will result in the permanent revocation of this license.
-7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/export function BlackList(){    // Add new usernames to this list    this.usernames = ["test", "user"];    // Add new domain names to this list    this.domainNames = ["mail", "test", "sleezechic"];}BlackList.prototype.getuserNames = function() {
+7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/export function BlackList(){    // Add usernames to this list    this.usernames = ["test", "user"];    // Add domain names to this list    this.domainNames = ["mail", "test", "sleezechic"];    // Add tlds to this list    this.TLDs = ["ai", "bot", "io", "ru"];}BlackList.prototype.getuserNames = function() {
     return this.userNames;
 };
 
 BlackList.prototype.getDomainNames = function() {
     return this.domainNames;
+};
+
+BlackList.prototype.getTLDs = function() {
+    return this.TLDs;
 };
