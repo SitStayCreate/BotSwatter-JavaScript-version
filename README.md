@@ -1,4 +1,4 @@
-# Javascript-Email-Validator
+# BotSwatter JavaScript version
 Simple email validator and botswatter written in Javascript. 
 
 The email validator is for internal use i.e. an intranet site.
