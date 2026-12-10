@@ -35,24 +35,10 @@ function checkWhiteList(emailDict){
     return false;
 }
 
-function checkBlackList(emailDict){
-    // Create a BlackList prototype
-    var blackList = new BlackList();
-
-    // Get userNames, domainNames, and TLDs
-    var userNames = blackList.getuserNames();
+function checkBlackListedDomains(blackList, emailDict){
+    // Assign domainNames
     var domainNames = blackList.getDomainNames();
-    var TLDs = blackList.getTLDs();
 
-    // Swat bots using blacklisted usernames
-    for(var counter=0; counter<userNames.length; counter++){
-        // Retrieve a userName
-        var userName = userNames[counter];
-        // Test the userName
-        if(userName === emailDict["userName"]) {
-            return true;
-        }
-    }
     // Swat bots using blacklisted domains
     for(var counter=0; counter<domainNames.length; counter++){
         // Retrieve a domainName
@@ -62,13 +48,37 @@ function checkBlackList(emailDict){
             return true;
         }
     }
-    
+
+    return false;
+}
+
+function checkBlackListedTLDs(blackList, emailDict){
+    // Assign TLDs
+    var TLDs = blackList.getTLDs();
+
     // Swat bots using blacklisted TLDs
     for(var counter=0; counter<TLDs.length; counter++){
         // Retrieve a TLD
         var TLD = TLDs[counter]
         // Test the email
         if(TLD === emailDict["TLD"]) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function checkBlackListedUsers(blackList, emailDict){
+    // Assign userNames
+    var userNames = blackList.getuserNames();
+
+    // Swat bots using blacklisted usernames
+    for(var counter=0; counter<userNames.length; counter++){
+        // Retrieve a userName
+        var userName = userNames[counter];
+        // Test the userName
+        if(userName === emailDict["userName"]) {
             return true;
         }
     }
@@ -105,27 +115,57 @@ function splitEmail(email){
         "TLD": TLD};
 }
 
-export function BotSwatter(email){
+export function BotSwatter(email, config){
     console.log("Validated by Joker & Ginz");
 
     // Format email
     email = email.toLowerCase();
 
-    // If email is valid format, swat bots, otherwise return false
-    if(validateEmail(email)){
-        // Retrieve dictionary of username, domainname, and TLD
-        var emailDict = splitEmail(email);
-        // Check the TLD against the whitelist, if not found return false
-        if(checkWhiteList(emailDict)){
-            // Test against the BlackList and if found, return false
-            if(checkBlackList(emailDict)){
-                return false;
-            }
-        } else {
+    // Create a BlackList prototype
+    var blackList = new BlackList();
+
+    // If email is not valid format, reject the submission
+    if(!validateEmail(email)){
+        return false;
+    }
+
+    // Retrieve dictionary of username, domainname, and TLD
+    var emailDict = splitEmail(email);
+
+    // TODO: Enable turning functionality on and off with Config.js
+    var options = config.getOptions();
+    // If WhiteListing TLDs is enabled
+    if(options["WhiteListedTLDs"]){
+        // If email is not in the WhiteList, swat bots
+        if(!checkWhiteList(emailDict)){
             return false;
         }
-    } else {
-        return false;
+    }
+
+    // Retrieve dictionary of username, domainname, and TLD
+    var emailDict = splitEmail(email);
+
+    // If BlackListing Users is enabled
+    if(options["BlackListedUsers"]){
+        // If user is in the BlackList, swat bots
+        if(checkBlackListedUsers(blackList, emailDict)){
+            return false;
+        }
+    }
+    // If BlackListing Domains is enabled
+    if(options["BlackListedDomains"]){
+        // If domain is in the BlackList, swat bots
+        if(checkBlackListedDomains(blackList, emailDict)){
+            return false;
+        }
+    }
+
+    // If BlackListing TLDs is enabled
+    if(options["BlackListedTLDs"]){
+        // If TLD is in the BlackList, swat bots
+        if(checkBlackListedTLDs(blackList, emailDict)){
+            return false;
+        }
     }
 
     return true;
