@@ -39,7 +39,7 @@ function emailFormatTest(result){
     }
 }
 
-var config = new Config(true, true, true, false, true);
+var config = new Config(true, true, true, false, false, true);
 
 // Test email formatting
 console.log("\nTest email formatting\n");
@@ -80,14 +80,14 @@ whiteListTest(BotSwatter("Ginz@gmail.asdgkjh", config));
 // Test Config
 // Test blacklisted domains
 console.log("\nTest config\n")
-var config = new Config(false, true, true, false, true);
+var config = new Config(false, true, true, false, false, true);
 console.log("\nTest blacklisted domains\n")
 console.log("Assert: Failed\n");
 blackListTest(BotSwatter("Joker@mail.com", config));
 blackListTest(BotSwatter("Ginz@test.com", config));
 blackListTest(BotSwatter("Joker@sleezechic.com", config));
 
-var config = new Config(true, false, true, false, true);
+var config = new Config(true, false, true, false, false, true);
 console.log("\nTest blacklisted TLDs\n")
 console.log("Assert: Failed\n");
 blackListTest(BotSwatter("Ginz@gmail.ru", config));
@@ -95,13 +95,13 @@ blackListTest(BotSwatter("Ginz@gmail.ai", config));
 blackListTest(BotSwatter("Ginz@gmail.bot", config));
 blackListTest(BotSwatter("Ginz@gmail.io", config));
 
-var config = new Config(true, true, false, false, true);
+var config = new Config(true, true, false, false, false, true);
 console.log("\nTest blacklisted users\n")
 console.log("Assert: Failed\n");
 blackListTest(BotSwatter("test@gmail.com", config));
 blackListTest(BotSwatter("user@gmail.com", config));
 
-var config = new Config(true, true, true, false, false);
+var config = new Config(true, true, true, false, false, false);
 console.log("\nTest WhiteListed TLDs\n")
 console.log("Assert: Passed\n");
 whiteListTest(BotSwatter("Joker@gmail.com", config));
