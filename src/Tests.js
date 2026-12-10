@@ -74,7 +74,7 @@ console.log("\nTest whitelisted TLDs\n")
 console.log("Assert: Passed\n");
 whiteListTest(BotSwatter("Joker@gmail.com", config));
 whiteListTest(BotSwatter("Ginz@gmail.co.uk", config));
-console.log("Assert: Fail");
+console.log("\nAssert: Fail\n");
 whiteListTest(BotSwatter("Ginz@gmail.asdgkjh", config));
 
 // Test Config

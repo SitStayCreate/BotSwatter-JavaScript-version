@@ -16,6 +16,6 @@ export function BlackListedUsers(){
     this.userNames = ["test", "user"];
 }
 
-BlackList.prototype.getuserNames = function() {
+BlackListedUsers.prototype.getuserNames = function() {
     return this.userNames;
 };

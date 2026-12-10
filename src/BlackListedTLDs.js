@@ -16,6 +16,6 @@ export function BlackListedTLDs(){
     this.TLDs = ["ai", "bot", "io", "ru"];
 }
 
-BlackList.prototype.getTLDs = function() {
+BlackListedTLDs.prototype.getTLDs = function() {
     return this.TLDs;
 };

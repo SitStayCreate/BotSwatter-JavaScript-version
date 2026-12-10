@@ -16,6 +16,6 @@ export function BlackListedDomains(){
     this.domainNames = ["mail", "test", "sleezechic"];
 }
 
-BlackList.prototype.getDomainNames = function() {
+BlackListedDomains.prototype.getDomainNames = function() {
     return this.domainNames;
 };

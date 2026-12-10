@@ -1,5 +1,8 @@
-import {BlackList} from "./BlackList.js";
+import {BlackListedDomains} from "./BlackListedDomains.js";
+import {BlackListedTLDs} from "./BlackListedTLDs.js";
+import {BlackListedUsers} from "./BlackListedUsers.js";
 import {WhiteList} from "./WhiteList.js";
+
 /* Created by SitStayCreate LLC - December 3, 2026
 ###Licensing provided by terms below###
 This code may be used for commercial and non-commercial users provided the following conditions are met:
@@ -35,9 +38,9 @@ function checkWhiteList(emailDict){
     return false;
 }
 
-function checkBlackListedDomains(blackList, emailDict){
+function checkBlackListedDomains(blackListedDomains, emailDict){
     // Assign domainNames
-    var domainNames = blackList.getDomainNames();
+    var domainNames = blackListedDomains.getDomainNames();
 
     // Swat bots using blacklisted domains
     for(var counter=0; counter<domainNames.length; counter++){
@@ -52,9 +55,9 @@ function checkBlackListedDomains(blackList, emailDict){
     return false;
 }
 
-function checkBlackListedTLDs(blackList, emailDict){
+function checkBlackListedTLDs(blackListedTLDs, emailDict){
     // Assign TLDs
-    var TLDs = blackList.getTLDs();
+    var TLDs = blackListedTLDs.getTLDs();
 
     // Swat bots using blacklisted TLDs
     for(var counter=0; counter<TLDs.length; counter++){
@@ -69,9 +72,9 @@ function checkBlackListedTLDs(blackList, emailDict){
     return false;
 }
 
-function checkBlackListedUsers(blackList, emailDict){
+function checkBlackListedUsers(blackListedUsers, emailDict){
     // Assign userNames
-    var userNames = blackList.getuserNames();
+    var userNames = blackListedUsers.getuserNames();
 
     // Swat bots using blacklisted usernames
     for(var counter=0; counter<userNames.length; counter++){
@@ -121,8 +124,12 @@ export function BotSwatter(email, config){
     // Format email
     email = email.toLowerCase();
 
-    // Create a BlackList prototype
-    var blackList = new BlackList();
+    // Create a BlackListedDomains prototype
+    var blackListedDomains = new BlackListedDomains();
+    // Create a BlackListedDomains prototype
+    var blackListedTLDs = new BlackListedTLDs();
+    // Create a BlackListedDomains prototype
+    var blackListedUsers = new BlackListedUsers();
 
     // If email is not valid format, reject the submission
     if(!validateEmail(email)){
@@ -148,14 +155,14 @@ export function BotSwatter(email, config){
     // If BlackListing Users is enabled
     if(options["BlackListedUsers"]){
         // If user is in the BlackList, swat bots
-        if(checkBlackListedUsers(blackList, emailDict)){
+        if(checkBlackListedUsers(blackListedUsers, emailDict)){
             return false;
         }
     }
     // If BlackListing Domains is enabled
     if(options["BlackListedDomains"]){
         // If domain is in the BlackList, swat bots
-        if(checkBlackListedDomains(blackList, emailDict)){
+        if(checkBlackListedDomains(blackListedDomains, emailDict)){
             return false;
         }
     }
@@ -163,7 +170,7 @@ export function BotSwatter(email, config){
     // If BlackListing TLDs is enabled
     if(options["BlackListedTLDs"]){
         // If TLD is in the BlackList, swat bots
-        if(checkBlackListedTLDs(blackList, emailDict)){
+        if(checkBlackListedTLDs(blackListedTLDs, emailDict)){
             return false;
         }
     }
