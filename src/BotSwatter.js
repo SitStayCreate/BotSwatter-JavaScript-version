@@ -1,5 +1,5 @@
-import {BlackList} from "./BlackList.js";
-import {WhiteList} from "./WhiteList.js";
+import {BlackList} from "./BlackList/BlackList.js";
+import {WhiteList} from "./Whitelist/WhiteList.js";
 
 /* Created by SitStayCreate LLC - December 3, 2026
 ###Licensing provided by terms below###
