@@ -78,7 +78,10 @@ BlackList.prototype.getPairs = function(pairString) {
 };
 
 BlackList.prototype.getUsers = function(tldString) {
-    if(tldString.startsWith("a")){
+    if(tldString.startsWith("*")){
+        return this.blackListUsers.get8Users();
+    }
+    else if(tldString.startsWith("a")){
         return this.blackListUsers.getaUsers();
     } else if(tldString.startsWith("b")){
         return this.blackListUsers.getbUsers();

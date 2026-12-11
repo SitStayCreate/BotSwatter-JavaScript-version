@@ -92,6 +92,12 @@ function checkBlackListedPairs(emailDict, blackList){
 function checkBlackListedUsers(emailDict, blackList){
     // Get user
     var userName = emailDict["userName"];
+    // Set wilcard character
+    var wildcard = "*";
+    // Throw out usernames that start with the wildcard
+    if(userName.startsWith(wildcard)){
+        return false;
+    }
     // userNameList
     var userNameList = blackList.getUsers(userName);
 
@@ -99,32 +105,7 @@ function checkBlackListedUsers(emailDict, blackList){
     for(var counter=0; counter<userNameList.length; counter++){
         // Retrieve a blacklisted username
         var blackListedUser = userNameList[counter];
-
-        if(blackListedUser.startsWith("*") & blackListedUser.endsWith("*")){
-            // Split it on the wildcard and assign it to itself
-            blackListedUser = blackListedUser.slice(1);
-            blackListedUser = blackListedUser.slice(0, -1);
-            // Create pattern for wildcards
-            const wildcardPattern = `.*${blackListedUser}.*`;
-            // Create a RegExp
-            const wildcardValidator = RegExp(wildcardPattern);
-            // Test email against wildcard pattern
-            if(wildcardValidator.test(userName)){
-                return true;
-            }
-        } 
-        if(blackListedUser.startsWith("*")) {
-            // Split it on the wildcard and assign it to itself
-            blackListedUser = blackListedUser.slice(1);
-            // Create pattern for wildcards
-            const wildcardPattern = `.*${blackListedUser}`;
-            // Create a RegExp
-            const wildcardValidator = RegExp(wildcardPattern);
-            // Test email against wildcard pattern
-            if(wildcardValidator.test(userName)){
-                return true;
-            }
-        } 
+        // check for a wildcard at the end of the string
         if(blackListedUser.endsWith("*")){
             // Split it on the wildcard and assign it to itself
             blackListedUser = blackListedUser.slice(0, -1);
@@ -141,6 +122,42 @@ function checkBlackListedUsers(emailDict, blackList){
         // Compare username against the blacklisted TLD
         if(userName === blackListedUser) {
             return true;
+        }
+    }
+
+    // Swat bots with wildcards
+    // wildcardList
+    var wildcardList = blackList.getUsers(wildcard);
+    // Swat bots using blacklisted usernames
+    for(var counter=0; counter<wildcardList.length; counter++){
+        // Retrieve a blacklisted username
+        var blackListedUser = wildcardList[counter];
+        // If string ends with wildcard, search for it in the username
+        if(blackListedUser.endsWith("*")){
+            // Split it on the wildcard and assign it to itself
+            blackListedUser = blackListedUser.slice(1);
+            blackListedUser = blackListedUser.slice(0, -1);
+            // Create pattern for wildcards
+            const wildcardPattern = `.*${blackListedUser}.*`;
+            // Create a RegExp
+            const wildcardValidator = RegExp(wildcardPattern);
+            // Test email against wildcard pattern
+            if(wildcardValidator.test(userName)){
+                return true;
+            }
+        // If string starts with a wildcard, search for it at the end
+        // of the username
+        } else {
+            // Split it on the wildcard and assign it to itself
+            blackListedUser = blackListedUser.slice(1);
+            // Create pattern for wildcards
+            const wildcardPattern = `.*${blackListedUser}`;
+            // Create a RegExp
+            const wildcardValidator = RegExp(wildcardPattern);
+            // Test email against wildcard pattern
+            if(wildcardValidator.test(userName)){
+                return true;
+            }
         }
     }
 

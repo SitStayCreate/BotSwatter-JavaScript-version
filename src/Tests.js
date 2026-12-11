@@ -50,9 +50,9 @@ console.log("\nTest blacklisted users\n");
 console.log("Assert: Passed\n");
 blackListTest(BotSwatter("test@gmail.com"));
 blackListTest(BotSwatter("user@gmail.com"));
-blackListTest(BotSwatter("coolbot33"))
-blackListTest(BotSwatter("robot"))
-blackListTest(BotSwatter("bot33"))
+blackListTest(BotSwatter("coolbot33@gmail.com"))
+blackListTest(BotSwatter("robot@gmail.com"))
+blackListTest(BotSwatter("bot33@gmail.com"))
 
 // Test blacklisted pairs
 console.log("\nTest blacklisted pairs\n")
@@ -76,44 +76,3 @@ whiteListTest(BotSwatter("Joker@gmail.com"));
 whiteListTest(BotSwatter("Ginz@hotmail.co.uk"));
 console.log("\nAssert: Failed\n");
 whiteListTest(BotSwatter("Ginz@gmail.asdgkjh"));
-
-function test(username){
-    var pair = "xander"
-    if(username.startsWith("*") & username.endsWith("*")){
-        // Split it on the wildcard and assign it to itself
-        username = username.slice(1);
-        username = username.slice(0, -1);
-        // Create pattern for wildcards
-        const wildcardPattern = `.*${username}.*`;
-        // Create a RegExp
-        const wildcardValidator = RegExp(wildcardPattern);
-        // Test email against wildcard pattern
-        if(wildcardValidator.test(pair)){
-            return true;
-        }
-    } else if(username.startsWith("*")) {
-        // Split it on the wildcard and assign it to itself
-        username = username.slice(1);
-        // Create pattern for wildcards
-        const wildcardPattern = `.*${username}`;
-        // Create a RegExp
-        const wildcardValidator = RegExp(wildcardPattern);
-        // Test email against wildcard pattern
-        if(wildcardValidator.test(pair)){
-            return true;
-        }
-    } else if(username.endsWith("*")){
-        // Split it on the wildcard and assign it to itself
-        username = username.slice(0, -1);
-        // Create pattern for wildcards
-        const wildcardPattern = `${username}.*`;
-        // Create a RegExp
-        const wildcardValidator = RegExp(wildcardPattern);
-        // Test email against wildcard pattern
-        if(wildcardValidator.test(pair)){
-            return true;
-        }
-    } else {
-        return false;
-    }
-}
