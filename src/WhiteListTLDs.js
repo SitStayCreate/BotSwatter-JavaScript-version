@@ -1,4 +1,4 @@
-/* Created by SitStayCreate LLC - December 10, 2026
+/* Created by SitStayCreate LLC - December 11, 2026
 ###Licensing provided by terms below###
 This code may be used for commercial and non-commercial users provided the following conditions are met:
 
@@ -12,224 +12,122 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 6) Violations of these terms of use will result in the permanent revocation of this license.
 7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/export function WhiteListTLDs(){
 }WhiteListTLDs.prototype.getaTLDs = function() {
-    return ["aaa","aarp","abb","abbott","abbvie","abc","able","abogado","abudhabi","ac",
-        "academy","accenture","accountant","accountants","aco","actor","ad","ads","adult","ae",
-        "aeg","aero","aetna","af","afl","africa","ag","agakhan","agency","ai",
-        "aig","airbus","airforce","airtel","akdn","al","alibaba","alipay","allfinanz","allstate",
-        "ally","alsace","alstom","am","amazon","americanexpress","americanfamily","amex","amfam","amica",
-        "amsterdam","analytics","android","anquan","anz","ao","aol","apartments","app","apple",
-        "aq","aquarelle","ar","arab","aramco","archi","army","arpa","art","arte",
-        "as","asda","asia","associates","at","athleta","attorney","au","auction","audi",
-        "audible","audio","auspost","author","auto","autos","aw","aws","ax","axa",
-        "az","azure"];
+    return ["ac","ad","ae","af","ag","ai","al","alt","am","ao",
+        "aq","ar","arpa","as","at","au","aw","ax","az"];
 };
 
 WhiteListTLDs.prototype.getbTLDs = function() {
-    return ["ba","baby","baidu","banamex","band","bank","bar","barcelona","barclaycard","barclays",
-        "barefoot","bargains","baseball","basketball","bauhaus","bayern","bb","bbc","bbt","bbva",
-        "bcg","bcn","bd","be","beats","beauty","beer","berlin","best","bestbuy",
-        "bet","bf","bg","bh","bharti","bi","bible","bid","bike","bing",
-        "bingo","bio","biz","bj","bl","black","blackfriday","blockbuster","blog","bloomberg",
-        "blue","bm","bms","bmw","bn","bnpparibas","bo","boats","boehringer","bofa",
-        "bom","bond","boo","book","booking","bosch","bostik","boston","bot","boutique",
-        "box","bq","br","bradesco","bridgestone","broadway","broker","brother","brussels","bs",
-        "bt","build","builders","business","buy","buzz","bv","bw","by","bz",
-        "bzh"];
+    return ["ba","bb","bd","be","bf","bg","bh","bi","bj","bl",
+        "bm","bn","bo","bq","br","bs","bt","bv","bw","by",
+        "bz"];
 };
 
 WhiteListTLDs.prototype.getcTLDs = function() {
-    return ["ca","cab","cafe","cal","call","calvinklein","cam","camera","camp","canon",
-        "capetown","capital","capitalone","car","caravan","cards","care","career","careers","cars",
-        "casa","case","cash","casino","cat","catering","catholic","cba","cbn","cbre",
-        "cc","cd","center","ceo","cern","cf","cfa","cfd","cg","ch",
-        "chanel","channel","charity","chase","chat","cheap","chintai","christmas","chrome","church",
-        "ci","cipriani","circle","cisco","citadel","citi","citic","city","ck","cl",
-        "claims","cleaning","click","clinic","clinique","clothing","cloud","club","clubmed","cm",
-        "cn","co","co.uk","coach","codes","coffee","college","cologne","com","commbank",
-        "community","company","compare","computer","comsec","condos","construction","consulting","contact","contractors",
-        "cooking","cool","coop","corsica","country","coupon","coupons","courses","cpa","cr",
-        "credit","creditcard","creditunion","cricket","crown","crs","cruise","cruises","cu","cuisinella",
-        "cv","cw","cx","cy","cymru","cyou","cz"];
+    return ["ca","cc","cd","cf","cg","ch","ci","ck","cl","cm",
+        "cn","co","com","co.uk","cr","cu","cv","cw","cx","cy",
+        "cz"];
 };
 
 WhiteListTLDs.prototype.getdTLDs = function() {
-    return ["dad","dance","data","date","dating","datsun","day","dclk","dds","de",
-        "deal","dealer","deals","degree","delivery","dell","deloitte","delta","democrat","dental",
-        "dentist","desi","design","dev","dhl","diamonds","diet","digital","direct","directory",
-        "discount","discover","dish","diy","dj","dk","dm","dnp","do","docs",
-        "doctor","dog","domains","dot","download","drive","dtv","dubai","dupont","durban",
-        "dvag","dvr","dz"];
+    return ["de","dj","dk","dm","do","dz"];
 };
 
 WhiteListTLDs.prototype.geteTLDs = function() {
-    return ["earth","eat","ec","eco","edeka","edu","education","ee","eg","eh",
-        "email","emerck","energy","engineer","engineering","enterprises","epson","equipment","er","ericsson",
-        "erni","es","esq","estate","et","eu","eurovision","eus","events","example",
-        "exchange","expert","exposed","express","extraspace"];
+    return ["ec","ee","eg","eh","er","es","et","eu","example"];
 };
 
 WhiteListTLDs.prototype.getfTLDs = function() {
-    return ["fage","fail","fairwinds","faith","family","fan","fans","farm","farmers","fashion",
-        "fast","fedex","feedback","ferrari","ferrero","fi","fidelity","fido","film","final",
-        "finance","financial","fire","firestone","firmdale","fish","fishing","fit","fitness","fj",
-        "fk","flickr","flights","flir","florist","flowers","fly","fm","fo","foo",
-        "food","football","ford","forex","forsale","forum","foundation","fox","fr","free",
-        "fresenius","frl","frogans","frontier","ftr","fujitsu","fun","fund","furniture","futbol",
-        "fyi"];
+    return ["fi","fj","fk","fm","fo","fr"];
 };
 
 WhiteListTLDs.prototype.getgTLDs = function() {
-    return ["ga","gal","gallery","gallo","gallup","game","games","gap","garden","gay",
-        "gb","gbiz","gd","gdn","ge","gea","gent","genting","george","gf",
-        "gg","ggee","gh","gi","gift","gifts","gives","giving","gl","glass",
-        "gle","global","globo","gm","gmail","gmbh","gmo","gmx","gn","godaddy",
-        "gold","goldpoint","golf","goodyear","goog","google","gop","got","gov","gp",
-        "gq","gr","grainger","graphics","gratis","green","gripe","grocery","group","gs",
-        "gt","gu","gucci","guge","guide","guitars","guru","gw","gy"];
+    return ["ga","gb","gd","ge","gf","gg","gh","gi","gl","gm",
+        "gn","gp","gq","gr","gs","gt","gu","gw","gy"];
 };
 
 WhiteListTLDs.prototype.gethTLDs = function() {
-    return ["hair","hamburg","hangout","haus","hbo","hdfc","hdfcbank","health","healthcare","help",
-        "here","hermes","hiphop","hisamitsu","hitachi","hiv","hk","hkt","hm","hn",
-        "hockey","holdings","holiday","homedepot","homegoods","homes","homesense","honda","horse","hospital",
-        "host","hosting","hot","hotels","hotmail","house","how","hr","hsbc","ht",
-        "hu","hughes","hyatt","hyundai"];
+    return ["hk","hm","hn","hr","ht","hu"];
 };
 
 WhiteListTLDs.prototype.getiTLDs = function() {
-    return ["ibm","icbc","ice","icu","id","ie","ieee","ifm","ikano","il",
-        "im","imamat","imdb","immo","immobilien","in","inc","industries","infiniti","info",
-        "ing","ink","institute","insurance","insure","int","internal","international","intuit","invalid",
-        "investments","io","ipiranga","iq","ir","irish","is","ismaili","ist","istanbul",
-        "it","itau","itv"];
+    return ["id","ie","il","im","in","internal","invalid","io","iq","ir",
+        "is","it"];
 };
 
 WhiteListTLDs.prototype.getjTLDs = function() {
-    return ["jaguar","java","jcb","je","jeep","jetzt","jewelry","jio","jll","jm",
-        "jmp","jnj","jo","jobs","joburg","jot","joy","jp","jpmorgan","jprs",
-        "juegos"];
+    return ["je","jm","jo","jp"];
 };
 
 WhiteListTLDs.prototype.getkTLDs = function() {
-    return ["kaufen","kddi","ke","kerryhotels","kerryproperties","kfh","kg","kh","ki","kia",
-        "kids","kim","kindle","kitchen","kiwi","km","kn","koeln","komatsu","kosher",
-        "kp","kpmg","kpn","kr","krd","kred","kuokgroup","kw","ky","kyoto",
+    return ["ke","kg","kh","ki","km","kn","kp","kr","kw","ky",
         "kz"];
 };
 
 WhiteListTLDs.prototype.getlTLDs = function() {
-    return ["la","lacaixa","lamborghini","lamer","land","landrover","lanxess","lasalle","lat","latino",
-        "latrobe","law","lawyer","lb","lc","lds","lease","leclerc","lefrak","legal",
-        "lego","lexus","lgbt","li","lidl","life","lifeinsurance","lifestyle","lighting","like",
-        "lilly","limited","limo","lincoln","link","live","living","lk","llc","llp",
-        "loan","loans","locker","locus","lol","london","lotte","lotto","love","lpl",
-        "lplfinancial","lr","ls","lt","ltd","ltda","lu","lundbeck","luxe","luxury",
-        "lv","ly"];
+    return ["la","lb","lc","li","lk","local","localhost","lr","ls","lt",
+        "lu","lv","ly"];
 };
 
 WhiteListTLDs.prototype.getmTLDs = function() {
-    return ["ma","madrid","maif","maison","makeup","man","management","mango","map","market",
-        "marketing","markets","marriott","marshalls","mattel","mba","mc","mckinsey","md","me",
-        "med","media","meet","melbourne","meme","memorial","men","menu","merck","merckmsd",
-        "mf","mg","mh","miami","microsoft","mil","mini","mint","mit","mitsubishi",
-        "mk","ml","mlb","mls","mm","mma","mn","mo","mobi","mobile",
-        "moda","moe","moi","mom","monash","money","monster","mormon","mortgage","moscow",
-        "moto","motorcycles","mov","movie","mp","mq","mr","ms","msd","mt",
-        "mtn","mtr","mu","museum","music","mv","mw","mx","my","mz"];
+    return ["ma","mc","md","me","mf","mg","mh","mk","ml","mm",
+        "mn","mo","mp","mq","mr","ms","mt","mu","mv","mw",
+        "mx","my","mz"];
 };
 
 WhiteListTLDs.prototype.getnTLDs = function() {
-    return ["na","nab","nagoya","name","navy","nba","nc","ne","nec","net",
-        "netbank","netflix","network","neustar","new","news","next","nextdirect","nexus","nf",
-        "nfl","ng","ngo","nhk","ni","nico","nike","nikon","ninja","nissan",
-        "nissay","nl","no","nokia","norton","now","nowruz","nowtv","np","nr",
-        "nra","nrw","ntt","nu","nyc","nz"];
+    return ["na","nc","ne","nf","ng","ni","nl","no","np","nr",
+        "nu","nz"];
 };
 
 WhiteListTLDs.prototype.getoTLDs = function() {
-    return ["obi","observer","office","okinawa","olayan","olayangroup","ollo","om","omega","one",
-        "ong","onl","online","ooo","open","oracle","orange","org","organic","origins",
-        "osaka","otsuka","ott","ovh"];
+    return ["om","onion"];
 };
 
 WhiteListTLDs.prototype.getpTLDs = function() {
-    return ["pa","page","panasonic","paris","pars","partners","parts","party","pay","pccw",
-        "pe","pet","pf","pfizer","pg","ph","pharmacy","phd","philips","phone",
-        "photo","photography","photos","physio","pics","pictet","pictures","pid","pin","ping",
-        "pink","pioneer","pizza","pk","pl","place","play","playstation","plumbing","plus",
-        "pm","pn","pnc","pohl","poker","politie","porn","post","pr","praxi",
-        "press","prime","pro","prod","productions","prof","progressive","promo","properties","property",
-        "protection","pru","prudential","ps","pt","pub","pw","pwc","py"];
+    return ["pa","pe","pf","pg","ph","pk","pl","pm","pn","pr",
+        "ps","pt","pw","py"];
 };
 
 WhiteListTLDs.prototype.getqTLDs = function() {
-    return ["qa","qpon","quebec","quest"];
+    return ["qa"];
 };
 
 WhiteListTLDs.prototype.getrTLDs = function() {
-    return ["racing","radio","re","read","realestate","realtor","realty","recipes","red","redumbrella",
-        "rehab","reise","reisen","reit","reliance","ren","rent","rentals","repair","report",
-        "republican","rest","restaurant","review","reviews","rexroth","rich","richardli","ricoh","ril",
-        "rio","rip","ro","rocks","rodeo","rogers","room","rs","rsvp","ru",
-        "rugby","ruhr","run","rw","rwe","ryukyu"];
+    return ["re","ro","rs","ru","rw"];
 };
 
 WhiteListTLDs.prototype.getsTLDs = function() {
-    return ["sa","saarland","safe","safety","sakura","sale","salon","samsclub","samsung","sandvik",
-        "sandvikcoromant","sanofi","sap","sarl","sas","save","saxo","sb","sbi","sbs",
-        "sc","scb","schaeffler","schmidt","scholarships","school","schule","schwarz","science","scot",
-        "sd","se","search","seat","secure","security","seek","select","sener","services",
-        "seven","sew","sex","sexy","sfr","sg","sh","shangrila","sharp","shell",
-        "shia","shiksha","shoes","shop","shopping","shouji","show","si","silk","sina",
-        "singles","site","sj","sk","ski","skin","sky","skype","sl","sling",
-        "sm","smart","smile","sn","sncf","so","soccer","social","softbank","software",
-        "sohu","solar","solutions","song","sony","soy","spa","space","sport","spot",
-        "sr","srl","ss","st","stada","staples","star","statebank","statefarm","stc",
-        "stcgroup","stockholm","storage","store","stream","studio","study","style","su","sucks",
-        "supplies","supply","support","surf","surgery","suzuki","sv","swatch","swiss","sx",
-        "sy","sydney","systems","sz"];
+    return ["sa","sb","sc","sd","se","sg","sh","si","sj","sk",
+        "sl","sm","sn","so","sr","ss","st","su","sv","sx",
+        "sy","sz"];
 };
 
 WhiteListTLDs.prototype.gettTLDs = function() {
-    return ["tab","taipei","talk","taobao","target","tatamotors","tatar","tattoo","tax","taxi",
-        "tc","tci","td","tdk","team","tech","technology","tel","temasek","tennis",
-        "teva","tf","tg","th","thd","theater","theatre","tiaa","tickets","tienda",
-        "tips","tires","tirol","tj","tjmaxx","tjx","tk","tkmaxx","tl","tm",
-        "tmall","tn","to","today","tokyo","tools","top","toray","toshiba","total",
-        "tours","town","toyota","toys","tr","trade","trading","training","travel","travelers",
-        "travelersinsurance","trust","trv","tt","tube","tui","tunes","tushu","tv","tvs",
-        "tw","tz"];
+    return ["tc","td","test","tf","tg","th","tj","tk","tl","tm",
+        "tn","to","tr","tt","tv","tw","tz"];
 };
 
 WhiteListTLDs.prototype.getuTLDs = function() {
-    return ["ua","ubank","ubs","ug","uk","um","unicom","university","uno","uol",
-        "ups","us","uy","uz"];
+    return ["ua","ug","uk","um","us","uy","uz"];
 };
 
 WhiteListTLDs.prototype.getvTLDs = function() {
-    return ["va","vacations","vana","vanguard","vc","ve","vegas","ventures","verisign","vermögensberater",
-        "vermögensberatung","versicherung","vet","vg","vi","viajes","video","vig","viking","villas",
-        "vin","vip","virgin","visa","vision","viva","vivo","vlaanderen","vn","vodka",
-        "volvo","vote","voting","voto","voyage","vu"];
+    return ["va","vc","ve","vg","vi","vn","vu"];
 };
 
 WhiteListTLDs.prototype.getwTLDs = function() {
-    return ["wales","walmart","walter","wang","wanggou","watch","watches","weather","weatherchannel","web",
-        "webcam","weber","website","wed","wedding","weibo","weir","wf","whoswho","wien",
-        "wiki","williamhill","win","windows","wine","winners","wme","woodside","work","works",
-        "world","wow","ws","wtc","wtf"];
+    return ["wf","ws"];
 };
 
 WhiteListTLDs.prototype.getxTLDs = function() {
-    return ["xbox","xerox","xin","xxx","xyz"];
+    return ["0"];
 };
 
 WhiteListTLDs.prototype.getyTLDs = function() {
-    return ["yachts","yahoo","yamaxun","yandex","ye","yodobashi","yoga","yokohama","you","youtube",
-        "yt","yun"];
+    return ["ye","yt"];
 };
 
 WhiteListTLDs.prototype.getzTLDs = function() {
-    return ["za","zappos","zara","zero","zip","zm","zone","zuerich","zw"];
+    return ["za","zm","zw"];
 };
 
