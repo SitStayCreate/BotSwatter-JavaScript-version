@@ -1,9 +1,5 @@
-import {BlackListedDomains} from "./BlackListedDomains.js";
-import {BlackListedTLDs} from "./BlackListedTLDs.js";
-import {BlackListedUsers} from "./BlackListedUsers.js";
-import {WhiteListedDomains} from "./WhiteListedDomains.js";
-import {WhiteListedPairs} from "./WhiteListedPairs.js";
-import {WhiteListedTLDs} from "./WhiteListedTLDs.js";
+import {BlackList} from "./BlackList.js";
+import {WhiteList} from "./WhiteList.js";
 
 /* Created by SitStayCreate LLC - December 3, 2026
 ###Licensing provided by terms below###
@@ -19,43 +15,20 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 6) Violations of these terms of use will result in the permanent revocation of this license.
 7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/
 
-function checkWhiteListedDomains(emailDict){
-    // Get domain
-    var domain = emailDict["domainName"];
-    // Instantiate a WhiteListedDomains prototype
-    var whiteListedDomains = new WhiteListedDomains();
-    // Retrieve a domainList
-    var domainList = whiteListedDomains.getDomains(domain.charAt(0));
-
-    // Swat bots using whitelisted TLDs
-    for(var counter=0; counter<domainList.length; counter++){
-        // Retrieve a whitelisted TLD
-        var whiteListedDomain = domainList[counter];
-        // Compare TLD against the whitelisted TLD
-        if(domain === whiteListedDomain) {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-function checkWhiteListedPairs(emailDict){
+function checkWhiteListedPairs(emailDict, whiteList){
     // Get domain + TLD pair
     var pair = emailDict["domainName"];
     pair += ".";
     pair += emailDict["TLD"];
-    // Instantiate a WhiteListedDomains prototype
-    var whiteListedPairs = new WhiteListedPairs();
-    // Retrieve a domainList
-    var pairList = whiteListedPairs.getPairs(pair.charAt(0));
+    // Get a pairList from the whiteList
+    var pairList = whiteList.getPairs(pair);
 
-    // Swat bots using whitelisted TLDs
+    // Swat bots using whitelisted pairs
     for(var counter=0; counter<pairList.length; counter++){
-        // Retrieve a whitelisted TLD
-        var whiteListedDomain = pairList[counter];
-        // Compare TLD against the whitelisted TLD
-        if(pair === whiteListedDomain) {
+        // Retrieve a whitelisted pair
+        var whiteListedPair = pairList[counter];
+        // Compare pair against the whitelisted pair
+        if(pair === whiteListedPair) {
             return true;
         }
     }
@@ -63,13 +36,11 @@ function checkWhiteListedPairs(emailDict){
     return false;
 }
 
-function checkWhiteListedTLDs(emailDict){
+function checkWhiteListedTLDs(emailDict, whiteList){
     // Get TLD
     var TLD = emailDict["TLD"];
-    // Instantiate a WhiteListedTLDs prototype
-    var whiteListedTLDs = new WhiteListedTLDs();
-    // Retrieve a tldList
-    var tldList = whiteListedTLDs.getTLDs(TLD.charAt(0));
+    // Get a tldList from the whiteList
+    var tldList = whiteList.getTLDs(TLD);
 
     // Swat bots using whitelisted TLDs
     for(var counter=0; counter<tldList.length; counter++){
@@ -80,20 +51,24 @@ function checkWhiteListedTLDs(emailDict){
             return true;
         }
     }
-
+    
     return false;
 }
 
-function checkBlackListedDomains(blackListedDomains, emailDict){
-    // Assign domainNames
-    var domainNames = blackListedDomains.getDomainNames();
+function checkBlackListedPairs(emailDict, blackList){
+    // Get domain + TLD pair
+    var pair = emailDict["domainName"];
+    pair += ".";
+    pair += emailDict["TLD"];
+    // Get a pairList from the blackList
+    var pairList = blackList.getPairs(pair);
 
-    // Swat bots using blacklisted domains
-    for(var counter=0; counter<domainNames.length; counter++){
-        // Retrieve a domainName
-        var domainName = domainNames[counter]
-        // Test the domainName
-        if(domainName === emailDict["domainName"]) {
+    // Swat bots using blacklisted pair
+    for(var counter=0; counter<pairList.length; counter++){
+        // Retrieve a blacklisted pair
+        var blackListedPair = pairList[counter];
+        // Compare pair against the blacklisted pair
+        if(pair === blackListedPair) {
             return true;
         }
     }
@@ -101,33 +76,18 @@ function checkBlackListedDomains(blackListedDomains, emailDict){
     return false;
 }
 
-function checkBlackListedTLDs(blackListedTLDs, emailDict){
-    // Assign TLDs
-    var TLDs = blackListedTLDs.getTLDs();
-
-    // Swat bots using blacklisted TLDs
-    for(var counter=0; counter<TLDs.length; counter++){
-        // Retrieve a TLD
-        var TLD = TLDs[counter]
-        // Test the email
-        if(TLD === emailDict["TLD"]) {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-function checkBlackListedUsers(blackListedUsers, emailDict){
-    // Assign userNames
-    var userNames = blackListedUsers.getuserNames();
+function checkBlackListedUsers(emailDict, blackList){
+    // Get user
+    var userName = emailDict["userName"];
+    // userNameList
+    var userNameList = blackList.getUsers(userName);
 
     // Swat bots using blacklisted usernames
-    for(var counter=0; counter<userNames.length; counter++){
-        // Retrieve a userName
-        var userName = userNames[counter];
-        // Test the userName
-        if(userName === emailDict["userName"]) {
+    for(var counter=0; counter<userNameList.length; counter++){
+        // Retrieve a blacklisted username
+        var blackListedUser = userNameList[counter];
+        // Compare username against the blacklisted TLD
+        if(userName === blackListedUser) {
             return true;
         }
     }
@@ -170,13 +130,6 @@ export function BotSwatter(email, config){
     // Format email
     email = email.toLowerCase();
 
-    // Create a BlackListedDomains prototype
-    var blackListedDomains = new BlackListedDomains();
-    // Create a BlackListedDomains prototype
-    var blackListedTLDs = new BlackListedTLDs();
-    // Create a BlackListedDomains prototype
-    var blackListedUsers = new BlackListedUsers();
-
     // If email is not valid format, reject the submission
     if(!validateEmail(email)){
         return false;
@@ -185,54 +138,30 @@ export function BotSwatter(email, config){
     // Retrieve dictionary of username, domainname, and TLD
     var emailDict = splitEmail(email);
 
-    var options = config.getOptions();
+    // Instantiate a WhiteList prototype
+    var whiteList = new WhiteList();
 
-    // If WhiteListing Domain + TLD pairs is enabled
-    if(options["WhiteListPairs"]){
-        // If email is not in the WhiteList, swat bots
-        if(!checkWhiteListedPairs(emailDict)){
-            return false;
-        }
+    // Instantiate a BlackList prototype
+    var blackList = new BlackList();
+
+    // If email is not in the WhiteList, swat bots
+    if(!checkWhiteListedPairs(emailDict, whiteList)){
+        return false;
     }
 
-    // If WhiteListing TLDs is enabled
-    if(options["WhiteListDomains"]){
-        // If email is not in the WhiteList, swat bots
-        if(!checkWhiteListedDomains(emailDict)){
-            return false;
-        }
+    // If email is not in the WhiteList, swat bots
+    if(!checkWhiteListedTLDs(emailDict, whiteList)){
+        return false;
     }
 
-    // If WhiteListing TLDs is enabled
-    if(options["WhiteListTLDs"]){
-        // If email is not in the WhiteList, swat bots
-        if(!checkWhiteListedTLDs(emailDict)){
-            return false;
-        }
+    // If domain is in the BlackList, swat bots
+    if(checkBlackListedPairs(emailDict, blackList)){
+        return false;
     }
 
-    // If BlackListing Users is enabled
-    if(options["BlackListUsers"]){
-        // If user is in the BlackList, swat bots
-        if(checkBlackListedUsers(blackListedUsers, emailDict)){
-            return false;
-        }
-    }
-    
-    // If BlackListing Domains is enabled
-    if(options["BlackListDomains"]){
-        // If domain is in the BlackList, swat bots
-        if(checkBlackListedDomains(blackListedDomains, emailDict)){
-            return false;
-        }
-    }
-
-    // If BlackListing TLDs is enabled
-    if(options["BlackListTLDs"]){
-        // If TLD is in the BlackList, swat bots
-        if(checkBlackListedTLDs(blackListedTLDs, emailDict)){
-            return false;
-        }
+    // If user is in the BlackList, swat bots
+    if(checkBlackListedUsers(emailDict, blackList)){
+        return false;
     }
 
     return true;

@@ -13,7 +13,6 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/
 
 import {BotSwatter} from "./BotSwatter.js";
-import {Config} from "./Config.js";
 
 function blackListTest(result){
     if(result){
@@ -39,71 +38,38 @@ function emailFormatTest(result){
     }
 }
 
-var config = new Config(true, true, true, false, false, true);
-
 // Test email formatting
 console.log("\nTest email formatting\n");
 console.log("Assert: Passed\n");
-emailFormatTest(BotSwatter("Joker", config));
-emailFormatTest(BotSwatter("Joker@gmail", config));
-emailFormatTest(BotSwatter("gmail.com", config));
+emailFormatTest(BotSwatter("Joker"));
+emailFormatTest(BotSwatter("Joker@gmail"));
+emailFormatTest(BotSwatter("gmail.com"));
 
 // Test blacklisted users
 console.log("\nTest blacklisted users\n");
 console.log("Assert: Passed\n");
-blackListTest(BotSwatter("test@gmail.com", config));
-blackListTest(BotSwatter("user@gmail.com", config));
+blackListTest(BotSwatter("test@gmail.com"));
+blackListTest(BotSwatter("user@gmail.com"));
 
-// Test blacklisted domains
-console.log("\nTest blacklisted domains\n")
+// Test blacklisted pairs
+console.log("\nTest blacklisted pairs\n")
 console.log("Assert: Passed\n");
-blackListTest(BotSwatter("Joker@mail.com", config));
-blackListTest(BotSwatter("Ginz@test.com", config));
-blackListTest(BotSwatter("Joker@sleezechic.com", config));
+blackListTest(BotSwatter("Joker@mail.com"));
+blackListTest(BotSwatter("Ginz@test.com"));
+blackListTest(BotSwatter("Joker@sleezechic.com"));
 
-// Test blacklisted TLDs
-console.log("\nTest blacklisted TLDs\n")
+// Test whitelisted Pairs
+console.log("\nTest whiteListed Pairs\n")
 console.log("Assert: Passed\n");
-blackListTest(BotSwatter("Ginz@gmail.ru", config));
-blackListTest(BotSwatter("Ginz@gmail.ai", config));
-blackListTest(BotSwatter("Ginz@gmail.bot", config));
-blackListTest(BotSwatter("Ginz@gmail.io", config));
+whiteListTest(BotSwatter("Joker@gmail.com"));
+whiteListTest(BotSwatter("Ginz@hotmail.co.uk"));
+whiteListTest(BotSwatter("Joker@hotmail.fr"));
+whiteListTest(BotSwatter("Ginz@orange.fr"));
 
 // Test whitelisted TLDs
 console.log("\nTest whitelisted TLDs\n")
 console.log("Assert: Passed\n");
-whiteListTest(BotSwatter("Joker@gmail.com", config));
-whiteListTest(BotSwatter("Ginz@gmail.co.uk", config));
-console.log("\nAssert: Fail\n");
-whiteListTest(BotSwatter("Ginz@gmail.asdgkjh", config));
-
-// Test Config
-// Test blacklisted domains
-console.log("\nTest config\n")
-var config = new Config(false, true, true, false, false, true);
-console.log("\nTest blacklisted domains\n")
-console.log("Assert: Failed\n");
-blackListTest(BotSwatter("Joker@mail.com", config));
-blackListTest(BotSwatter("Ginz@test.com", config));
-blackListTest(BotSwatter("Joker@sleezechic.com", config));
-
-var config = new Config(true, false, true, false, false, true);
-console.log("\nTest blacklisted TLDs\n")
-console.log("Assert: Failed\n");
-blackListTest(BotSwatter("Ginz@gmail.ru", config));
-blackListTest(BotSwatter("Ginz@gmail.ai", config));
-blackListTest(BotSwatter("Ginz@gmail.bot", config));
-blackListTest(BotSwatter("Ginz@gmail.io", config));
-
-var config = new Config(true, true, false, false, false, true);
-console.log("\nTest blacklisted users\n")
-console.log("Assert: Failed\n");
-blackListTest(BotSwatter("test@gmail.com", config));
-blackListTest(BotSwatter("user@gmail.com", config));
-
-var config = new Config(true, true, true, false, false, false);
-console.log("\nTest WhiteListed TLDs\n")
-console.log("Assert: Passed\n");
-whiteListTest(BotSwatter("Joker@gmail.com", config));
-whiteListTest(BotSwatter("Ginz@gmail.co.uk", config));
-whiteListTest(BotSwatter("Ginz@gmail.asdgkjh", config));
+whiteListTest(BotSwatter("Joker@gmail.com"));
+whiteListTest(BotSwatter("Ginz@hotmail.co.uk"));
+console.log("\nAssert: Failed\n");
+whiteListTest(BotSwatter("Ginz@gmail.asdgkjh"));
