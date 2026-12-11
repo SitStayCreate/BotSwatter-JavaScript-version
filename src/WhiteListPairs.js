@@ -1,4 +1,4 @@
-/* Created by SitStayCreate LLC - December 10, 2026
+/* Created by SitStayCreate LLC - December 11, 2026
 ###Licensing provided by terms below###
 This code may be used for commercial and non-commercial users provided the following conditions are met:
 
@@ -10,20 +10,17 @@ you cannot create a derivative work UNDER ANY CIRCUMSTANCES - commercial or non-
 any legal recourse including lawsuits and arbitration. Use at your own perile.
 5) This code may not be used to train LLMs also known as AI or for any other kind of code generation tools.
 6) Violations of these terms of use will result in the permanent revocation of this license.
-7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/
-export function WhiteListPairs(){
-}
-
-WhiteListPairs.prototype.getaPairs = function() {
-    return ["aol.com"];
+7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/export function WhiteListPairs(){
+}WhiteListPairs.prototype.getaPairs = function() {
+    return ["aim.com","alice.it","aliceadsl.fr","aol.com","arcor.de","att.net"];
 };
 
 WhiteListPairs.prototype.getbPairs = function() {
-    return ["0"];
+    return ["bellsouth.net","bigpond.*","bluewin.ch","blueyonder.co.uk","bol.com.br"];
 };
 
 WhiteListPairs.prototype.getcPairs = function() {
-    return ["0"];
+    return ["centurytel.net","charter.net","chello.nl","club-internet.fr","comcast.net","cox.net"];
 };
 
 WhiteListPairs.prototype.getdPairs = function() {
@@ -31,27 +28,27 @@ WhiteListPairs.prototype.getdPairs = function() {
 };
 
 WhiteListPairs.prototype.getePairs = function() {
-    return ["0"];
+    return ["earthlink.net"];
 };
 
 WhiteListPairs.prototype.getfPairs = function() {
-    return ["0"];
+    return ["facebook.com","free.fr","freenet.de","frontiernet.net"];
 };
 
 WhiteListPairs.prototype.getgPairs = function() {
-    return ["gmail.com"];
+    return ["gmail.com","gmx.*","googlemail.com"];
 };
 
 WhiteListPairs.prototype.gethPairs = function() {
-    return ["hotmail.*"];
+    return ["hetnet.nl","home.nl","hotmail.*"];
 };
 
 WhiteListPairs.prototype.getiPairs = function() {
-    return ["icloud.com"];
+    return ["icloud.com","ig.com.br"];
 };
 
 WhiteListPairs.prototype.getjPairs = function() {
-    return ["0"];
+    return ["juno.com"];
 };
 
 WhiteListPairs.prototype.getkPairs = function() {
@@ -59,43 +56,43 @@ WhiteListPairs.prototype.getkPairs = function() {
 };
 
 WhiteListPairs.prototype.getlPairs = function() {
-    return ["0"];
+    return ["laposte.net","libero.it","live.*"];
 };
 
 WhiteListPairs.prototype.getmPairs = function() {
-    return ["msn.com, myyahoo.com"];
+    return ["mac.com","me.com","msn.com","myyahoo.com"];
 };
 
 WhiteListPairs.prototype.getnPairs = function() {
-    return ["0"];
+    return ["neuf.fr","ntlworld.com"];
 };
 
 WhiteListPairs.prototype.getoPairs = function() {
-    return ["orange.fr","outlook.com"];
+    return ["optonline.net","optusnet.com.au","orange.fr","outlook.com"];
 };
 
 WhiteListPairs.prototype.getpPairs = function() {
-    return ["pm","proton.me","protonmail.com"];
+    return ["planet.nl","pm","proton.me","protonmail.com"];
 };
 
 WhiteListPairs.prototype.getqPairs = function() {
-    return ["0"];
+    return ["qq.com"];
 };
 
 WhiteListPairs.prototype.getrPairs = function() {
-    return ["rocketmail.com"];
+    return ["rambler.ru","rediffmail.com","rocketmail.com"];
 };
 
 WhiteListPairs.prototype.getsPairs = function() {
-    return ["0"];
+    return ["sbcglobal.net","sfr.fr","shaw.ca","sky.com","skynet.be","sympatico.ca"];
 };
 
 WhiteListPairs.prototype.gettPairs = function() {
-    return ["0"];
+    return ["t-online.de","telenet.be","terra.com.br","tin.it","tiscali.*"];
 };
 
 WhiteListPairs.prototype.getuPairs = function() {
-    return ["0"];
+    return ["uol.com.br","verizon.net","virgilio.it","voila.fr"];
 };
 
 WhiteListPairs.prototype.getvPairs = function() {
@@ -103,7 +100,7 @@ WhiteListPairs.prototype.getvPairs = function() {
 };
 
 WhiteListPairs.prototype.getwPairs = function() {
-    return ["0"];
+    return ["wanadoo.fr","web.de","windstream.net"];
 };
 
 WhiteListPairs.prototype.getxPairs = function() {
@@ -111,10 +108,10 @@ WhiteListPairs.prototype.getxPairs = function() {
 };
 
 WhiteListPairs.prototype.getyPairs = function() {
-    return ["yahoo.com","yahoo.co.uk","yandex.ru","ymail.com"];
+    return ["yahoo.*","yandex.ru","ymail.com"];
 };
 
 WhiteListPairs.prototype.getzPairs = function() {
-    return ["0"];
+    return ["zonnet.nl"];
 };
 
