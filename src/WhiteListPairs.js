@@ -43,7 +43,7 @@ WhiteListPairs.prototype.getgPairs = function() {
 };
 
 WhiteListPairs.prototype.gethPairs = function() {
-    return ["hotmail.com","hotmail.co.uk","hotmail.fr"];
+    return ["hotmail.*"];
 };
 
 WhiteListPairs.prototype.getiPairs = function() {

@@ -27,6 +27,19 @@ function checkWhiteListedPairs(emailDict, whiteList){
     for(var counter=0; counter<pairList.length; counter++){
         // Retrieve a whitelisted pair
         var whiteListedPair = pairList[counter];
+        // If pair has a wildcard for its TLD
+        if(whiteListedPair.includes("*")){
+            // Split it on the wildcard and assign it to itself
+            whiteListedPair = whiteListedPair.split("*")[0];
+            // Create pattern for wildcards
+            const wildcardPattern = `${whiteListedPair}.+`;
+            // Create a RegExp
+            const wildcardValidator = RegExp(wildcardPattern);
+            // Test email against wildcard pattern
+            if(wildcardValidator.test(pair)){
+                return true;
+            }
+        }
         // Compare pair against the whitelisted pair
         if(pair === whiteListedPair) {
             return true;
