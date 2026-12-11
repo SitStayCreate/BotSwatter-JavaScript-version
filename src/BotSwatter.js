@@ -99,6 +99,45 @@ function checkBlackListedUsers(emailDict, blackList){
     for(var counter=0; counter<userNameList.length; counter++){
         // Retrieve a blacklisted username
         var blackListedUser = userNameList[counter];
+
+        if(blackListedUser.startsWith("*") & blackListedUser.endsWith("*")){
+            // Split it on the wildcard and assign it to itself
+            blackListedUser = blackListedUser.slice(1);
+            blackListedUser = blackListedUser.slice(0, -1);
+            // Create pattern for wildcards
+            const wildcardPattern = `.*${blackListedUser}.*`;
+            // Create a RegExp
+            const wildcardValidator = RegExp(wildcardPattern);
+            // Test email against wildcard pattern
+            if(wildcardValidator.test(userName)){
+                return true;
+            }
+        } 
+        if(blackListedUser.startsWith("*")) {
+            // Split it on the wildcard and assign it to itself
+            blackListedUser = blackListedUser.slice(1);
+            // Create pattern for wildcards
+            const wildcardPattern = `.*${blackListedUser}`;
+            // Create a RegExp
+            const wildcardValidator = RegExp(wildcardPattern);
+            // Test email against wildcard pattern
+            if(wildcardValidator.test(userName)){
+                return true;
+            }
+        } 
+        if(blackListedUser.endsWith("*")){
+            // Split it on the wildcard and assign it to itself
+            blackListedUser = blackListedUser.slice(0, -1);
+            // Create pattern for wildcards
+            const wildcardPattern = `${blackListedUser}.*`;
+            // Create a RegExp
+            const wildcardValidator = RegExp(wildcardPattern);
+            // Test email against wildcard pattern
+            if(wildcardValidator.test(userName)){
+                return true;
+            }
+        }
+
         // Compare username against the blacklisted TLD
         if(userName === blackListedUser) {
             return true;
