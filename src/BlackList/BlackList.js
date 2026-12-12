@@ -1,5 +1,6 @@
-import {BlackListUsers} from "./BlackListUsers.js";
+import {BlackListEmails} from "./BlackListEmails.js";
 import {BlackListPairs} from "./BlackListPairs.js";
+import {BlackListUsers} from "./BlackListUsers.js";
 /* Created by SitStayCreate LLC - December 6, 2026
 ###Licensing provided by terms below###
 This code may be used for commercial and non-commercial users provided the following conditions are met:
@@ -14,12 +15,71 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 6) Violations of these terms of use will result in the permanent revocation of this license.
 7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/
 export function BlackList(){
+    // Create Users prototype
+    this.blackListEmails = new BlackListEmails();
+
     // Create Pairs prototype
     this.blackListPairs = new BlackListPairs();
 
     // Create Users prototype
     this.blackListUsers = new BlackListUsers();
 }
+
+BlackList.prototype.getEmails = function(emailString) {
+    if(emailString.startsWith("a")){
+        return this.blackListEmails.getaEmails();
+    } else if(emailString.startsWith("b")){
+        return this.blackListEmails.getbEmails();
+    } else if(emailString.startsWith("c")) {
+        return this.blackListEmails.getcEmails();
+    } else if(emailString.startsWith("d")) {
+        return this.blackListEmails.getdEmails();
+    } else if(emailString.startsWith("e")){
+        return this.blackListEmails.geteEmails();
+    } else if(emailString.startsWith("f")) {
+        return this.blackListEmails.getfEmails();
+    } else if(emailString.startsWith("g")) {
+        return this.blackListEmails.getgEmails();
+    }  else if(emailString.startsWith("h")){
+        return this.blackListEmails.gethEmails();
+    } else if(emailString.startsWith("i")) {
+        return this.blackListEmails.getiEmails();
+    } else if(emailString.startsWith("j")) {
+        return this.blackListEmails.getjEmails();
+    } else if(emailString.startsWith("k")){
+        return this.blackListEmails.getkEmails();
+    } else if(emailString.startsWith("l")) {
+        return this.blackListEmails.getlEmails();
+    } else if(emailString.startsWith("m")) {
+        return this.blackListEmails.getmEmails();
+    } else if(emailString.startsWith("n")){
+        return this.blackListEmails.getnEmails();
+    } else if(emailString.startsWith("o")) {
+        return this.blackListEmails.getoEmails();
+    } else if(emailString.startsWith("p")) {
+        return this.blackListEmails.getpEmails();
+    } else if(emailString.startsWith("q")){
+        return this.blackListEmails.getqEmails();
+    } else if(emailString.startsWith("r")) {
+        return this.blackListEmails.getrEmails();
+    } else if(emailString.startsWith("s")) {
+        return this.blackListEmails.getsEmails();
+    }  else if(emailString.startsWith("t")){
+        return this.blackListEmails.gettEmails();
+    } else if(emailString.startsWith("u")) {
+        return this.blackListEmails.getuEmails();
+    } else if(emailString.startsWith("v")) {
+        return this.blackListEmails.getvEmails();
+    } else if(emailString.startsWith("w")){
+        return this.blackListEmails.getwEmails();
+    } else if(emailString.startsWith("x")) {
+        return this.blackListEmails.getxEmails();
+    } else if(emailString.startsWith("y")) {
+        return this.blackListEmails.getyEmails();
+    } else {
+        return this.blackListEmails.getzEmails();
+    }
+};
 
 BlackList.prototype.getPairs = function(pairString) {
     if(pairString.startsWith("a")){
@@ -77,59 +137,59 @@ BlackList.prototype.getPairs = function(pairString) {
     }
 };
 
-BlackList.prototype.getUsers = function(tldString) {
-    if(tldString.startsWith("*")){
+BlackList.prototype.getUsers = function(userString) {
+    if(userString.startsWith("*")){
         return this.blackListUsers.get8Users();
     }
-    else if(tldString.startsWith("a")){
+    else if(userString.startsWith("a")){
         return this.blackListUsers.getaUsers();
-    } else if(tldString.startsWith("b")){
+    } else if(userString.startsWith("b")){
         return this.blackListUsers.getbUsers();
-    } else if(tldString.startsWith("c")) {
+    } else if(userString.startsWith("c")) {
         return this.blackListUsers.getcUsers();
-    } else if(tldString.startsWith("d")) {
+    } else if(userString.startsWith("d")) {
         return this.blackListUsers.getdUsers();
-    } else if(tldString.startsWith("e")){
+    } else if(userString.startsWith("e")){
         return this.blackListUsers.geteUsers();
-    } else if(tldString.startsWith("f")) {
+    } else if(userString.startsWith("f")) {
         return this.blackListUsers.getfUsers();
-    } else if(tldString.startsWith("g")) {
+    } else if(userString.startsWith("g")) {
         return this.blackListUsers.getgUsers();
-    }  else if(tldString.startsWith("h")){
+    }  else if(userString.startsWith("h")){
         return this.blackListUsers.gethUsers();
-    } else if(tldString.startsWith("i")) {
+    } else if(userString.startsWith("i")) {
         return this.blackListUsers.getiUsers();
-    } else if(tldString.startsWith("j")) {
+    } else if(userString.startsWith("j")) {
         return this.blackListUsers.getjUsers();
-    } else if(tldString.startsWith("k")){
+    } else if(userString.startsWith("k")){
         return this.blackListUsers.getkUsers();
-    } else if(tldString.startsWith("l")) {
+    } else if(userString.startsWith("l")) {
         return this.blackListUsers.getlUsers();
-    } else if(tldString.startsWith("m")) {
+    } else if(userString.startsWith("m")) {
         return this.blackListUsers.getmUsers();
-    } else if(tldString.startsWith("n")){
+    } else if(userString.startsWith("n")){
         return this.blackListUsers.getnUsers();
-    } else if(tldString.startsWith("o")) {
+    } else if(userString.startsWith("o")) {
         return this.blackListUsers.getoUsers();
-    } else if(tldString.startsWith("p")) {
+    } else if(userString.startsWith("p")) {
         return this.blackListUsers.getpUsers();
-    } else if(tldString.startsWith("q")){
+    } else if(userString.startsWith("q")){
         return this.blackListUsers.getqUsers();
-    } else if(tldString.startsWith("r")) {
+    } else if(userString.startsWith("r")) {
         return this.blackListUsers.getrUsers();
-    } else if(tldString.startsWith("s")) {
+    } else if(userString.startsWith("s")) {
         return this.blackListUsers.getsUsers();
-    }  else if(tldString.startsWith("t")){
+    }  else if(userString.startsWith("t")){
         return this.blackListUsers.gettUsers();
-    } else if(tldString.startsWith("u")) {
+    } else if(userString.startsWith("u")) {
         return this.blackListUsers.getuUsers();
-    } else if(tldString.startsWith("v")) {
+    } else if(userString.startsWith("v")) {
         return this.blackListUsers.getvUsers();
-    } else if(tldString.startsWith("w")){
+    } else if(userString.startsWith("w")){
         return this.blackListUsers.getwUsers();
-    } else if(tldString.startsWith("x")) {
+    } else if(userString.startsWith("x")) {
         return this.blackListUsers.getxUsers();
-    } else if(tldString.startsWith("y")) {
+    } else if(userString.startsWith("y")) {
         return this.blackListUsers.getyUsers();
     } else {
         return this.blackListUsers.getzUsers();
