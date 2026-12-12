@@ -45,6 +45,13 @@ emailFormatTest(BotSwatter("Joker"));
 emailFormatTest(BotSwatter("Joker@gmail"));
 emailFormatTest(BotSwatter("gmail.com"));
 
+// Test whitelisted emails
+console.log("\nTest whitelisted Emails\n")
+console.log("Assert: Passed\n");
+whiteListTest(BotSwatter("Joker@cambridge.edu.uk"));
+console.log("\nAssert: Failed\n");
+whiteListTest(BotSwatter("Ginz@cambridge.edu.uk"));
+
 // Test whitelisted TLDs
 console.log("\nTest whitelisted TLDs\n")
 console.log("Assert: Passed\n");
