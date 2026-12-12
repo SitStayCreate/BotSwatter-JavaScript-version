@@ -33,6 +33,9 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 6) Violations of these terms of use will result in the permanent revocation of this license.
 7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/"""
 
+def format_emails_constructor():
+    return "export function BlackListEmails(){\n}"
+
 def format_pairs_constructor():
     return "export function BlackListPairs(){\n}"
 
@@ -43,6 +46,15 @@ def open_json_file():
     # Open WhiteList.json and return as JSON
     with open("BlackList.json", "r", encoding="utf-8") as file:
         return json.load(file)
+
+def format_emails_black_list():
+    json_black_list = open_json_file()
+    emails_black_list = json_black_list["Emails"]
+    json_dict = {}
+    for letter in string.ascii_lowercase:
+        json_dict[letter] = emails_black_list[letter]
+    
+    return json_dict
 
 def format_pairs_black_list():
     json_black_list = open_json_file()
@@ -62,9 +74,32 @@ def format_users_black_list():
     for letter in string.ascii_lowercase:
         json_dict[letter] = users_black_list[letter]
 
-    print(json_dict)
-
     return json_dict
+
+def write_emails_file():
+    json_dict = format_emails_black_list()
+    with open("BlackListEmails.js", "w", encoding="utf-8") as file:
+        file.write(format_license())
+        file.write("\r")
+        file.write(format_emails_constructor())
+        file.write("\r\r")
+        for letter in string.ascii_lowercase:
+            count = 0
+            records = json_dict[letter]
+            for record in records:
+                # if it's the first record
+                if record == records[0]:
+                    file.write("BlackListEmails.prototype.get" + letter + "Emails = function() {\n")
+                    file.write("    return [")
+                # if it's the last record
+                if record == records[-1]:
+                    file.write('"' + record + '"')
+                    file.write("];\n};\n\n")
+                else:
+                    file.write('"' + record + '"' + ",")
+                    if count % 10 == 9:
+                        file.write("\n        ")
+                count += 1
 
 def write_pairs_file():
     json_dict = format_pairs_black_list()
@@ -134,6 +169,7 @@ def write_users_file():
                 count += 1
 
 def build():
+    write_emails_file()
     write_pairs_file()
     write_users_file()
     
