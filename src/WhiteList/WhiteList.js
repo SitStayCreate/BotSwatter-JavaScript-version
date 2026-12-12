@@ -1,3 +1,4 @@
+import {WhiteListEmails} from "./WhiteListEmails.js";
 import {WhiteListTLDs} from "./WhiteListTLDs.js";
 import {WhiteListPairs} from "./WhiteListPairs.js";
 /* Created by SitStayCreate LLC - December 6, 2026
@@ -14,12 +15,71 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 6) Violations of these terms of use will result in the permanent revocation of this license.
 7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/
 export function WhiteList(){
+    // Create Emails prototype
+    this.whiteListEmails = new WhiteListEmails();
+
     // Create Pairs prototype
     this.whiteListPairs = new WhiteListPairs();
 
     // Create TLDs prototype
     this.whiteListTLDs = new WhiteListTLDs();
 }
+
+WhiteList.prototype.getEmails = function(emailString) {
+    if(emailString.startsWith("a")){
+        return this.whiteListEmails.getaEmails();
+    } else if(emailString.startsWith("b")){
+        return this.whiteListEmails.getbEmails();
+    } else if(emailString.startsWith("c")) {
+        return this.whiteListEmails.getcEmails();
+    } else if(emailString.startsWith("d")) {
+        return this.whiteListEmails.getdEmails();
+    } else if(emailString.startsWith("e")){
+        return this.whiteListEmails.geteEmails();
+    } else if(emailString.startsWith("f")) {
+        return this.whiteListEmails.getfEmails();
+    } else if(emailString.startsWith("g")) {
+        return this.whiteListEmails.getgEmails();
+    }  else if(emailString.startsWith("h")){
+        return this.whiteListEmails.gethEmails();
+    } else if(emailString.startsWith("i")) {
+        return this.whiteListEmails.getiEmails();
+    } else if(emailString.startsWith("j")) {
+        return this.whiteListEmails.getjEmails();
+    } else if(emailString.startsWith("k")){
+        return this.whiteListEmails.getkEmails();
+    } else if(emailString.startsWith("l")) {
+        return this.whiteListEmails.getlEmails();
+    } else if(emailString.startsWith("m")) {
+        return this.whiteListEmails.getmEmails();
+    } else if(emailString.startsWith("n")){
+        return this.whiteListEmails.getnEmails();
+    } else if(emailString.startsWith("o")) {
+        return this.whiteListEmails.getoEmails();
+    } else if(emailString.startsWith("p")) {
+        return this.whiteListEmails.getpEmails();
+    } else if(emailString.startsWith("q")){
+        return this.whiteListEmails.getqEmails();
+    } else if(emailString.startsWith("r")) {
+        return this.whiteListEmails.getrEmails();
+    } else if(emailString.startsWith("s")) {
+        return this.whiteListEmails.getsEmails();
+    }  else if(emailString.startsWith("t")){
+        return this.whiteListEmails.gettEmails();
+    } else if(emailString.startsWith("u")) {
+        return this.whiteListEmails.getuEmails();
+    } else if(emailString.startsWith("v")) {
+        return this.whiteListEmails.getvEmails();
+    } else if(emailString.startsWith("w")){
+        return this.whiteListEmails.getwEmails();
+    } else if(emailString.startsWith("x")) {
+        return this.whiteListEmails.getxEmails();
+    } else if(emailString.startsWith("y")) {
+        return this.whiteListEmails.getyEmails();
+    } else {
+        return this.whiteListEmails.getzEmails();
+    }
+};
 
 WhiteList.prototype.getPairs = function(pairString) {
     if(pairString.startsWith("a")){
