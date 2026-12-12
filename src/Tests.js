@@ -45,21 +45,13 @@ emailFormatTest(BotSwatter("Joker"));
 emailFormatTest(BotSwatter("Joker@gmail"));
 emailFormatTest(BotSwatter("gmail.com"));
 
-// Test blacklisted users
-console.log("\nTest blacklisted users\n");
+// Test whitelisted TLDs
+console.log("\nTest whitelisted TLDs\n")
 console.log("Assert: Passed\n");
-blackListTest(BotSwatter("test@gmail.com"));
-blackListTest(BotSwatter("user@gmail.com"));
-blackListTest(BotSwatter("coolbot33@gmail.com"))
-blackListTest(BotSwatter("robot@gmail.com"))
-blackListTest(BotSwatter("bot33@gmail.com"))
-
-// Test blacklisted pairs
-console.log("\nTest blacklisted pairs\n")
-console.log("Assert: Passed\n");
-blackListTest(BotSwatter("Joker@mail.com"));
-blackListTest(BotSwatter("Ginz@test.com"));
-blackListTest(BotSwatter("Joker@sleezechic.com"));
+whiteListTest(BotSwatter("Joker@gmail.com"));
+whiteListTest(BotSwatter("Ginz@hotmail.co.uk"));
+console.log("\nAssert: Failed\n");
+whiteListTest(BotSwatter("Ginz@gmail.asdgkjh"));
 
 // Test whitelisted Pairs
 console.log("\nTest whiteListed Pairs\n")
@@ -69,10 +61,24 @@ whiteListTest(BotSwatter("Ginz@hotmail.co.uk"));
 whiteListTest(BotSwatter("Joker@hotmail.fr"));
 whiteListTest(BotSwatter("Ginz@orange.fr"));
 
-// Test whitelisted TLDs
-console.log("\nTest whitelisted TLDs\n")
+// Test blacklisted emails
+console.log("\nTest blacklisted emails\n")
 console.log("Assert: Passed\n");
-whiteListTest(BotSwatter("Joker@gmail.com"));
-whiteListTest(BotSwatter("Ginz@hotmail.co.uk"));
-console.log("\nAssert: Failed\n");
-whiteListTest(BotSwatter("Ginz@gmail.asdgkjh"));
+blackListTest(BotSwatter("olivertreenickell@gmail.com"));
+blackListTest(BotSwatter("SonXChun@gmail.com"));
+
+// Test blacklisted pairs
+console.log("\nTest blacklisted pairs\n")
+console.log("Assert: Passed\n");
+blackListTest(BotSwatter("Joker@mail.com"));
+blackListTest(BotSwatter("Ginz@test.com"));
+blackListTest(BotSwatter("Joker@sleezechic.com"));
+
+// Test blacklisted users
+console.log("\nTest blacklisted users\n");
+console.log("Assert: Passed\n");
+blackListTest(BotSwatter("test@gmail.com"));
+blackListTest(BotSwatter("user@gmail.com"));
+blackListTest(BotSwatter("coolbot33@gmail.com"))
+blackListTest(BotSwatter("robot@gmail.com"))
+blackListTest(BotSwatter("bot33@gmail.com"))

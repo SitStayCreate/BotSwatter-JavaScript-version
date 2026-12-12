@@ -68,6 +68,24 @@ function checkWhiteListedTLDs(emailDict, whiteList){
     return false;
 }
 
+function checkBlackListedEmails(email, blackList){
+    // Get an emailList from the blackList
+    var emailList = blackList.getEmails(email);
+
+    // Swat bots using blacklisted email
+    for(var counter=0; counter<emailList.length; counter++){
+        // Retrieve a blacklisted email
+        var blackListedEmail = emailList[counter];
+        blackListedEmail = blackListedEmail.toLowerCase();
+        // Compare email against the blacklisted email
+        if(email === blackListedEmail) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 function checkBlackListedPairs(emailDict, blackList){
     // Get domain + TLD pair
     var pair = emailDict["domainName"];
@@ -176,6 +194,7 @@ function validateEmail(email){
 }
 
 function splitEmail(email){
+    email = email.toLowerCase();
     var split_email = email.split("@");
     var userName = split_email[0];
     var split_domain = split_email[1].split(".");
@@ -193,9 +212,8 @@ function splitEmail(email){
         "TLD": TLD};
 }
 
-export function BotSwatter(email, config){
+export function BotSwatter(email){
     console.log("Validated by Joker & Ginz");
-
     // Format email
     email = email.toLowerCase();
 
@@ -220,6 +238,11 @@ export function BotSwatter(email, config){
 
     // If email is not in the WhiteList, swat bots
     if(!checkWhiteListedTLDs(emailDict, whiteList)){
+        return false;
+    }
+
+    // If email is in the BlackList, swat bots
+    if(checkBlackListedEmails(email, blackList)){
         return false;
     }
 
