@@ -1,4 +1,4 @@
-/* Created by SitStayCreate LLC - December 11, 2026
+/* Created by SitStayCreate LLC - December 12, 2026
 ###Licensing provided by terms below###
 This code may be used for commercial and non-commercial users provided the following conditions are met:
 
@@ -33,7 +33,7 @@ WhiteListTLDs.prototype.getdTLDs = function() {
 };
 
 WhiteListTLDs.prototype.geteTLDs = function() {
-    return ["ec","ee","eg","eh","er","es","et","eu","example"];
+    return ["ec","ee","edu","eg","eh","er","es","et","eu","example"];
 };
 
 WhiteListTLDs.prototype.getfTLDs = function() {
@@ -42,7 +42,7 @@ WhiteListTLDs.prototype.getfTLDs = function() {
 
 WhiteListTLDs.prototype.getgTLDs = function() {
     return ["ga","gb","gd","ge","gf","gg","gh","gi","gl","gm",
-        "gn","gp","gq","gr","gs","gt","gu","gw","gy"];
+        "gn","gov","gp","gq","gr","gs","gt","gu","gw","gy"];
 };
 
 WhiteListTLDs.prototype.gethTLDs = function() {
@@ -75,12 +75,12 @@ WhiteListTLDs.prototype.getmTLDs = function() {
 };
 
 WhiteListTLDs.prototype.getnTLDs = function() {
-    return ["na","nc","ne","nf","ng","ni","nl","no","np","nr",
-        "nu","nz"];
+    return ["na","nc","ne","net","nf","ng","ni","nl","no","np",
+        "nr","nu","nz"];
 };
 
 WhiteListTLDs.prototype.getoTLDs = function() {
-    return ["om","onion"];
+    return ["om","onion","org"];
 };
 
 WhiteListTLDs.prototype.getpTLDs = function() {

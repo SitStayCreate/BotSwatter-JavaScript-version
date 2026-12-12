@@ -1,4 +1,4 @@
-/* Created by SitStayCreate LLC - December 11, 2026
+/* Created by SitStayCreate LLC - December 12, 2026
 ###Licensing provided by terms below###
 This code may be used for commercial and non-commercial users provided the following conditions are met:
 
@@ -84,7 +84,7 @@ WhiteListPairs.prototype.getrPairs = function() {
 };
 
 WhiteListPairs.prototype.getsPairs = function() {
-    return ["sbcglobal.net","sfr.fr","shaw.ca","sky.com","skynet.be","sympatico.ca"];
+    return ["sbcglobal.net","sfr.fr","sitstaycreate.com","shaw.ca","sky.com","skynet.be","sympatico.ca"];
 };
 
 WhiteListPairs.prototype.gettPairs = function() {
@@ -108,7 +108,7 @@ WhiteListPairs.prototype.getxPairs = function() {
 };
 
 WhiteListPairs.prototype.getyPairs = function() {
-    return ["yahoo.*","yandex.ru","ymail.com"];
+    return ["yahoo.*","yandex.ru","ymail.com","yellowcabrecords.net"];
 };
 
 WhiteListPairs.prototype.getzPairs = function() {
