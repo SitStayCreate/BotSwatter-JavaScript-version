@@ -33,6 +33,9 @@ any legal recourse including lawsuits and arbitration. Use at your own perile.
 6) Violations of these terms of use will result in the permanent revocation of this license.
 7) By using this code, you waive your right to a civil lawsuit and must agree to arbitration by the creators (SitStayCreate LLC).*/"""
 
+def format_emails_constructor():
+    return "export function WhiteListEmails(){\n}"
+
 def format_pairs_constructor():
     return "export function WhiteListPairs(){\n}"
 
@@ -43,6 +46,15 @@ def open_json_file():
     # Open WhiteList.json and return as JSON
     with open("WhiteList.json", "r", encoding="utf-8") as file:
         return json.load(file)
+
+def format_emails_white_list():
+    json_white_list = open_json_file()
+    emails_white_list = json_white_list["Emails"]
+    json_dict = {}
+    for letter in string.ascii_lowercase:
+        json_dict[letter] = emails_white_list[letter]
+    
+    return json_dict
 
 def format_pairs_white_list():
     json_white_list = open_json_file()
@@ -61,6 +73,31 @@ def format_TLD_white_list():
         json_dict[letter] = TLD_white_list[letter]
 
     return json_dict
+
+def write_emails_file():
+    json_dict = format_emails_white_list()
+    with open("WhiteListEmails.js", "w", encoding="utf-8") as file:
+        file.write(format_license())
+        file.write("\r")
+        file.write(format_emails_constructor())
+        file.write("\r\r")
+        for letter in string.ascii_lowercase:
+            count = 0
+            records = json_dict[letter]
+            for record in records:
+                # if it's the first record
+                if record == records[0]:
+                    file.write("WhiteListEmails.prototype.get" + letter + "Emails = function() {\n")
+                    file.write("    return [")
+                # if it's the last record
+                if record == records[-1]:
+                    file.write('"' + record + '"')
+                    file.write("];\n};\n\n")
+                else:
+                    file.write('"' + record + '"' + ",")
+                    if count % 10 == 9:
+                        file.write("\n        ")
+                count += 1
 
 def write_pairs_file():
     json_dict = format_pairs_white_list()
@@ -113,8 +150,8 @@ def write_TLDs_file():
                 count += 1
 
 def build():
+    write_emails_file()
     write_pairs_file()
     write_TLDs_file()
-    
 
 build()
